@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ClosetIQ – Your wardrobe. Your style.</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#F4F6F2;--card:#FFFFFF;--ink:#171A18;--sage:#A3B7A5;--dk:#456B4B;--mute:#899189;--line:#e3e8e0;--soft:#eaf0e8;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+:root[data-theme="dark"]{
+  --bg:#121513;--card:#1b1f1c;--ink:#f1f3ef;--dk:#A3B7A5;--mute:#9aa49b;--line:#2a302b;--soft:#222a23;color-scheme:dark
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html,body{margin:0;width:100%;max-width:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{margin:0;overflow-wrap:break-word}
+.serif{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%}
+.app{display:flex;min-height:100vh;width:100%;max-width:100vw;overflow-x:hidden}
+nav{
+  width:220px;padding:24px 14px;border-right:1px solid var(--line);background:var(--card);
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;flex:0 0 220px
+}
+.logo{font-size:24px;padding:0 12px 4px}.logo b{color:var(--dk)}
+.tag{font-size:12px;color:var(--mute);padding:0 12px 20px}
+nav a{
+  display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;
+  color:var(--mute);text-decoration:none;font-weight:500;transition:.2s;white-space:nowrap
+}
+nav a:hover{background:var(--soft);color:var(--ink)}
+nav a.on{background:var(--dk);color:#fff}
+nav a i{font-style:normal;width:20px;text-align:center;flex-shrink:0}
+main{flex:1 1 auto;padding:28px 28px 48px;max-width:100%;min-width:0;width:100%}
+.main-inner{max-width:1160px;width:100%;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.head>div{min-width:0;flex:1 1 220px}
+.head h1{font-size:34px}.sub{color:var(--mute);margin-top:4px}
+.grid{display:grid;gap:16px;min-width:0;width:100%}
+.g4{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.split2{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(240px,1fr);gap:16px;align-items:start;width:100%}
+.items{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}
+.card{
+  background:var(--card);border-radius:20px;padding:18px;min-width:0;max-width:100%;
+  box-shadow:0 1px 3px rgba(23,26,24,.06),0 8px 24px rgba(23,26,24,.04)
+}
+.stat .n{font-size:32px;font-family:'Playfair Display',serif;line-height:1.15}.stat span{color:var(--mute);font-size:13px;display:block;margin-top:4px}
+.btn{
+  border:0;border-radius:999px;padding:10px 16px;background:var(--dk);color:#fff;
+  cursor:pointer;font-weight:500;transition:.2s;display:inline-flex;align-items:center;justify-content:center;
+  gap:6px;text-decoration:none;white-space:nowrap;flex-shrink:0
+}
+.btn:hover{background:#34523a;color:#fff}
+.btn.ghost{background:var(--soft);color:var(--ink)}.btn.ghost:hover{background:var(--sage);color:#171A18}
+.btn.sm{padding:6px 12px;font-size:13px}.btn.danger{background:#8a3b32;color:#fff}
+.it{
+  background:var(--card);border-radius:18px;overflow:hidden;min-width:0;max-width:100%;
+  box-shadow:0 1px 3px rgba(23,26,24,.06);position:relative;transition:.2s
+}
+.it:hover{transform:translateY(-2px)}.it.sel{outline:2px solid var(--dk)}
+.pic{aspect-ratio:1;display:grid;place-items:center;background:var(--soft);overflow:hidden;width:100%;min-width:0}
+.pic svg{width:62%}.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.it .m{padding:10px 12px;min-width:0}.it .m b{display:block;font-weight:500;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .m small{color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fav{
+  position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.92);color:#171A18;
+  width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:15px
+}
+.fav.on{color:#c0392b}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;width:100%}
+.bar select{max-width:180px}
+input,select,textarea{padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0}
+input[type="file"]{padding:8px 10px;width:100%;font-size:13px}
+.chip{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--soft);font-size:12px;color:var(--dk);margin:2px 4px 2px 0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.hero{
+  background:var(--dk);color:#fff;border-radius:24px;padding:24px;
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:center;width:100%
+}
+.hero .row{display:flex;gap:8px;flex-wrap:nowrap}.hero .row .pic{flex:1 1 0;border-radius:14px;aspect-ratio:.9}
+.hero p{color:#e3eee4;margin:8px 0 14px}.hero .btn{background:var(--sage);color:#171A18}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;width:100%}
+.day{background:var(--soft);border-radius:14px;padding:8px 4px;min-height:80px;min-width:0;font-size:12px;text-align:center;border:0;cursor:pointer}
+.day.today{outline:2px solid var(--dk)}.day.sel{background:var(--sage);color:#171A18}
+.day b{display:block;font-size:15px}
+.day .dot{display:block;margin-top:4px;background:var(--dk);color:#fff;border-radius:8px;padding:1px 4px;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px;min-width:0}.hb .t{width:88px;flex:0 0 88px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .b{height:12px;border-radius:99px;background:var(--dk);transition:.4s}.hb .w{flex:1 1 auto;min-width:0;background:var(--soft);border-radius:99px;overflow:hidden}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid var(--line);vertical-align:middle;flex-shrink:0}
+.mini{display:flex;gap:6px;flex-wrap:wrap}.mini .pic{width:52px;height:52px;border-radius:10px;flex:0 0 52px}.mini svg{width:70%}
+.badge{background:var(--soft);color:var(--dk);border-radius:8px;padding:2px 8px;font-size:11px;font-weight:600;display:inline-block}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:20;overflow-y:auto}
+.modal .card{max-width:440px;width:100%;display:grid;gap:12px;max-height:90vh;overflow-y:auto}
+.upload-box{border:1px dashed var(--line);background:var(--soft);border-radius:14px;padding:12px;display:grid;gap:8px}
+.preview-thumb{width:72px;height:72px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);flex-shrink:0}
+.preview-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+#toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--dk);color:#fff;
+  padding:10px 18px;border-radius:999px;font-size:14px;z-index:30;opacity:0;transition:.3s;pointer-events:none;max-width:92vw
+}
+#toast.show{opacity:1}
+textarea{width:100%;min-height:120px;font:12px monospace}
+.note{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--mute)}
+.sticky-side{position:sticky;top:20px}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:980px){
+  .split2{grid-template-columns:1fr}
+  .sticky-side{position:static}
+}
+@media(max-width:820px){
+  nav{
+    position:fixed;bottom:0;left:0;right:0;top:auto;width:100%;height:auto;flex:none;flex-direction:row;
+    justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));
+    border:0;border-top:1px solid var(--line);z-index:10;gap:0
+  }
+  nav a{flex-direction:column;gap:2px;padding:6px 4px;font-size:10px;border-radius:10px}
+  .logo,.tag{display:none}
+  main{padding:20px 14px 96px}
+  .head h1{font-size:28px}
+  .hero{grid-template-columns:1fr}
+  .hero .row{flex-wrap:wrap}
+  .hero .row .pic{flex:1 1 calc(50% - 8px);aspect-ratio:1}
+  .day{min-height:62px;padding:4px}
+  .day .dot{font-size:0;height:6px;padding:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav aria-label="Main">
+    <div class="logo serif">Closet<b>IQ</b></div>
+    <div class="tag">Your wardrobe. Your style.</div>
+    <a href="#dashboard"><i>◧</i>Home</a>
+    <a href="#closet"><i>👕</i>Closet</a>
+    <a href="#studio"><i>✦</i>Studio</a>
+    <a href="#calendar"><i>▦</i>Calendar</a>
+    <a href="#discover"><i>⚄</i>Discover</a>
+    <a href="#insights"><i>◔</i>Insights</a>
+    <a href="#settings"><i>⚙</i>Settings</a>
+  </nav>
+  <main tabindex="-1"><div id="view" class="main-inner"></div></main>
+</div>
+<div id="toast" role="status"></div>
+<div id="modal"></div>
+<script>
+const CATS = ['Tops', 'Bottoms', 'Dresses', 'Outerwear', 'Shoes', 'Accessories'];
+const SH = {
+  Tops: 'M30 20 42 14Q50 22 58 14L70 20 84 38 73 45 68 38V84H32V38L27 45 16 38Z',
+  Bottoms: 'M32 14H68L72 88H54L50 42 46 88H28Z',
+  Dresses: 'M40 12H60L62 36 80 88H20L38 36Z',
+  Outerwear: 'M28 16 42 12 50 22 58 12 72 16 88 40 78 48 72 42V90H28V42L22 48 12 40ZM50 22V90',
+  Shoes: 'M12 58 38 54 48 62 84 64Q92 66 92 74V80H12Z',
+  Accessories: 'M24 40H76L82 86H18ZM36 40V30Q36 16 50 16 64 16 64 30V40'
+};
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const STORAGE_KEY = 'closetiq_state_v1';
+const THEME_KEY = 'closetiq_theme_v1';
+
+const svg = (c, col) => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${SH[c] || SH.Tops}" fill="${col}" stroke="rgba(0,0,0,.25)" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* --- IndexedDB Photo Store --- */
+const photoDB = (() => {
+  let dbPromise = null;
+  const open = () => {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
+      const req = indexedDB.open('ClosetIQPhotoDB', 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains('photos')) {
+          db.createObjectStore('photos', { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error('IndexedDB open failed'));
+    });
+    return dbPromise;
+  };
+  return {
+    async put(id, blob) {
+      const db = await open();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('photos', 'readwrite');
+        tx.objectStore('photos').put({ id, blob, type: blob.type, updatedAt: Date.now() });
+        tx.oncomplete = () => resolve(id);
+        tx.onerror = () => reject(tx.error || new Error('Failed saving photo'));
+      });
+    },
+    async get(id) {
+      if (!id) return null;
+      const db = await open();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('photos', 'readonly');
+        const req = tx.objectStore('photos').get(id);
+        req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+        req.onerror = () => reject(req.error || new Error('Failed reading photo'));
+      });
+    },
+    async remove(id) {
+      if (!id) return;
+      const db = await open();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('photos', 'readwrite');
+        tx.objectStore('photos').delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error || new Error('Failed deleting photo'));
+      });
+    },
+    async clearAll() {
+      const db = await open();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('photos', 'readwrite');
+        tx.objectStore('photos').clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error || new Error('Failed clearing photos'));
+      });
+    }
+  };
+})();
+
+const urlCache = new Map();
+async function hydrateItemPhotos(items) {
+  const activeIds = new Set(items.map(i => i.photoId).filter(Boolean));
+  for (const [photoId, url] of urlCache.entries()) {
+    if (!activeIds.has(photoId)) {
+      URL.revokeObjectURL(url);
+      urlCache.delete(photoId);
+    }
+  }
+  await Promise.all([...activeIds].map(async photoId => {
+    if (urlCache.has(photoId)) return;
+    try {
+      const blob = await photoDB.get(photoId);
+      if (blob) urlCache.set(photoId, URL.createObjectURL(blob));
+    } catch (_) {}
+  }));
+}
+
+function blobToDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () => reject(reader.error || new Error('Failed encoding image'));
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function dataUrlToBlob(dataUrl, fallbackMime = 'image/jpeg') {
+  const res = await fetch(dataUrl);
+  const fetched = await res.blob();
+  if (fetched.type) return fetched;
+  return new Blob([await fetched.arrayBuffer()], { type: fallbackMime });
+}
+
+const SAMPLE = () => {
+  const now = new Date();
+  const key = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const plans = {};
+  [0, 1, 3].forEach((o, i) => {
+    const d = new Date(now);
+    d.setDate(d.getDate() + o);
+    plans[key(d)] = [1, 2, 3][i];
+  });
+  return {
+    items: [
+      [1, 'Linen Shirt', 'Tops', '#F1EDE4', 'Cream', 'Summer', 'Casual', 1],
+      [2, 'Black Tee', 'Tops', '#222222', 'Black', 'All', 'Casual', 0],
+      [3, 'Sage Knit', 'Tops', '#A3B7A5', 'Green', 'Winter', 'Work', 1],
+      [4, 'Tailored Trousers', 'Bottoms', '#2b2f2c', 'Black', 'All', 'Work', 0],
+      [5, 'Indigo Jeans', 'Bottoms', '#3b4f6b', 'Blue', 'All', 'Casual', 1],
+      [6, 'Beige Chinos', 'Bottoms', '#CBB99A', 'Beige', 'Summer', 'Work', 0],
+      [7, 'Olive Midi Dress', 'Dresses', '#6d7f58', 'Green', 'Summer', 'Party', 1],
+      [8, 'Camel Coat', 'Outerwear', '#B98B5E', 'Brown', 'Winter', 'Work', 1],
+      [9, 'Denim Jacket', 'Outerwear', '#5b7391', 'Blue', 'Autumn', 'Casual', 0],
+      [10, 'White Sneakers', 'Shoes', '#F6F6F4', 'White', 'All', 'Casual', 1],
+      [11, 'Leather Loafers', 'Shoes', '#4a3426', 'Brown', 'All', 'Work', 0],
+      [12, 'Canvas Tote', 'Accessories', '#E3DACB', 'Beige', 'All', 'Casual', 0]
+    ].map(a => ({
+      id: a[0], name: a[1], cat: a[2], col: a[3], colName: a[4],
+      season: a[5], occ: a[6], fav: !!a[7], photoId: null, added: Date.now() - a[0] * 864e5
+    })),
+    outfits: [
+      { id: 1, name: 'Weekend Ease', desc: 'Relaxed and breezy', ids: [1, 5, 10, 12], fav: 1 },
+      { id: 2, name: 'Office Sage', desc: 'Calm, polished workwear', ids: [3, 4, 11], fav: 0 },
+      { id: 3, name: 'Winter Camel', desc: 'Layered and warm', ids: [2, 4, 8, 11], fav: 1 }
+    ],
+    plans,
+    name: 'Alex',
+    nid: 20
+  };
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return SAMPLE();
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed.items) || !Array.isArray(parsed.outfits)) return SAMPLE();
+    return {
+      items: parsed.items,
+      outfits: parsed.outfits,
+      plans: parsed.plans && typeof parsed.plans === 'object' ? parsed.plans : {},
+      name: typeof parsed.name === 'string' ? parsed.name : 'Alex',
+      nid: Number.isFinite(parsed.nid) ? parsed.nid : 100
+    };
+  } catch (_) {
+    return SAMPLE();
+  }
+}
+
+let S = loadState();
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
+  } catch (_) {
+    toast('Could not save to LocalStorage');
+  }
+}
+
+function getTheme() {
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+}
+
+function setTheme(mode) {
+  const next = mode === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+}
+
+(() => {
+  try {
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+      document.documentElement.dataset.theme = savedTheme;
+    }
+  } catch (_) {}
+})();
+
+const today = new Date();
+const k = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+let F = { q: '', cat: 'All', col: 'All', season: 'All', occ: 'All' };
+let calSel = k(today), calM = new Date(today.getFullYear(), today.getMonth(), 1);
+let stu = { sel: {}, name: '', desc: '' }, gen = null;
+let draftPhoto = { file: null, previewUrl: null, removeExisting: false };
+let confirmFn = null;
+
+const $ = s => document.querySelector(s);
+const it = id => S.items.find(i => i.id === id);
+const toast = m => {
+  const t = $('#toast');
+  t.textContent = m;
+  t.classList.add('show');
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => t.classList.remove('show'), 2200);
+};
+
+const mediaHtml = i => {
+  const photoUrl = i.photoId ? urlCache.get(i.photoId) : null;
+  if (photoUrl) return `<img src="${photoUrl}" alt="${esc(i.name)}">`;
+  return svg(i.cat, i.col);
+};
+
+const card = i => `
+  <div class="it">
+    <button class="fav ${i.fav ? 'on' : ''}" data-fav="${i.id}" aria-label="Favourite ${esc(i.name)}">${i.fav ? '♥' : '♡'}</button>
+    <div class="pic">${mediaHtml(i)}</div>
+    <div class="m"><b>${esc(i.name)}</b><small>${esc(i.cat)} · ${esc(i.colName)}</small></div>
+  </div>`;
+
+const minis = ids => `
+  <div class="mini">${ids.map(id => it(id)).filter(Boolean).map(i => `<div class="pic" title="${esc(i.name)}">${mediaHtml(i)}</div>`).join('')}</div>`;
+
+const oname = id => (S.outfits.find(o => o.id === id) || {}).name || '';
+
+async function exportBackupJson() {
+  const serializedItems = await Promise.all(S.items.map(async item => {
+    let photoDataUrl = null;
+    let photoMimeType = null;
+    if (item.photoId) {
+      try {
+        const blob = await photoDB.get(item.photoId);
+        if (blob) {
+          photoDataUrl = await blobToDataUrl(blob);
+          photoMimeType = blob.type || 'image/jpeg';
+        }
+      } catch (_) {}
+    }
+    return {
+      ...item,
+      photoDataUrl,
+      photoMimeType
+    };
+  }));
+
+  const payload = {
+    app: 'ClosetIQ',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    categories: CATS,
+    settings: {
+      name: S.name,
+      theme: getTheme()
+    },
+    name: S.name,
+    nid: S.nid,
+    items: serializedItems,
+    outfits: S.outfits,
+    plans: S.plans
+  };
+
+  const dateStamp = k(new Date());
+  const fileName = `closetiq-backup-${dateStamp}.json`;
+  const jsonText = JSON.stringify(payload, null, 2);
+  const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
+  const downloadUrl = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = downloadUrl;
+  link.download = fileName;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+  toast(`Downloaded ${fileName}`);
+}
+
+async function importBackupJson(file) {
+  const text = await file.text();
+  const parsed = JSON.parse(text);
+  const rawItems = Array.isArray(parsed.items) ? parsed.items : null;
+  const rawOutfits = Array.isArray(parsed.outfits) ? parsed.outfits : null;
+  if (!rawItems || !rawOutfits) {
+    throw new Error('Invalid ClosetIQ backup format.');
+  }
+
+  await photoDB.clearAll();
+  const restoredItems = [];
+  let maxId = 10;
+
+  for (let idx = 0; idx < rawItems.length; idx++) {
+    const raw = rawItems[idx];
+    const id = Number.isFinite(+raw.id) && +raw.id > 0 ? +raw.id : idx + 1;
+    if (id > maxId) maxId = id;
+
+    let photoId = null;
+    if (typeof raw.photoDataUrl === 'string' && raw.photoDataUrl.startsWith('data:image/')) {
+      const mime = typeof raw.photoMimeType === 'string' && raw.photoMimeType ? raw.photoMimeType : 'image/jpeg';
+      const blob = await dataUrlToBlob(raw.photoDataUrl, mime);
+      photoId = `photo_${id}_${Date.now()}_${idx}`;
+      await photoDB.put(photoId, blob);
+    }
+
+    restoredItems.push({
+      id,
+      name: String(raw.name || 'Untitled item').slice(0, 120),
+      cat: CATS.includes(raw.cat) ? raw.cat : 'Tops',
+      col: typeof raw.col === 'string' && raw.col ? raw.col : '#A3B7A5',
+      colName: String(raw.colName || 'Neutral').slice(0, 40),
+      season: ['All', 'Spring', 'Summer', 'Autumn', 'Winter'].includes(raw.season) ? raw.season : 'All',
+      occ: ['Casual', 'Work', 'Party', 'Sport'].includes(raw.occ) ? raw.occ : 'Casual',
+      fav: Boolean(raw.fav),
+      photoId,
+      added: Number.isFinite(+raw.added) ? +raw.added : Date.now()
+    });
+  }
+
+  const restoredOutfits = rawOutfits.map((o, idx) => {
+    const oid = Number.isFinite(+o.id) && +o.id > 0 ? +o.id : idx + 1;
+    if (oid > maxId) maxId = oid;
+    return {
+      id: oid,
+      name: String(o.name || `Outfit ${idx + 1}`).slice(0, 120),
+      desc: String(o.desc || '').slice(0, 300),
+      ids: Array.isArray(o.ids) ? o.ids.map(Number).filter(n => restoredItems.some(i => i.id === n)) : [],
+      fav: o.fav ? 1 : 0
+    };
+  });
+
+  const restoredPlans = {};
+  if (parsed.plans && typeof parsed.plans === 'object') {
+    Object.entries(parsed.plans).forEach(([dateKey, outfitId]) => {
+      const numOutfitId = Number(outfitId);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(dateKey) && restoredOutfits.some(o => o.id === numOutfitId)) {
+        restoredPlans[dateKey] = numOutfitId;
+      }
+    });
+  }
+
+  const nextName = typeof parsed.settings?.name === 'string'
+    ? parsed.settings.name
+    : (typeof parsed.name === 'string' ? parsed.name : S.name);
+  const nextTheme = parsed.settings?.theme === 'dark' || parsed.settings?.theme === 'light'
+    ? parsed.settings.theme
+    : getTheme();
+
+  S = {
+    items: restoredItems,
+    outfits: restoredOutfits,
+    plans: restoredPlans,
+    name: nextName,
+    nid: Number.isFinite(+parsed.nid) && +parsed.nid > maxId ? +parsed.nid : maxId + 1
+  };
+
+  setTheme(nextTheme);
+  saveState();
+  await hydrateItemPhotos(S.items);
+  render();
+  toast('Backup imported successfully');
+}
+
+const P = {
+  dashboard() {
+    const wk = Object.keys(S.plans).filter(d => {
+      const x = new Date(d + 'T12:00');
+      const df = (x - today) / 864e5;
+      return df > -1 && df < 7;
+    }).length;
+    const otd = S.outfits.find(o => o.id === S.plans[k(today)]) || S.outfits[0];
+    const rec = [...S.items].sort((a, b) => b.added - a.added).slice(0, 4);
+    const fav = S.items.filter(i => i.fav).length;
+    const top = CATS.map(c => [c, S.items.filter(i => i.cat === c).length]).sort((a, b) => b[1] - a[1])[0];
+    const days = [...Array(7)].map((_, n) => { const d = new Date(today); d.setDate(d.getDate() + n); return d; });
+    return `
+      <div class="head">
+        <div><h1 class="serif">Hello, ${esc(S.name || 'there')}</h1><div class="sub">${today.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div></div>
+        <div class="row"><button type="button" class="btn" data-add>＋ Add clothing</button><a class="btn ghost" href="#studio">New outfit</a><a class="btn ghost" href="#discover">Surprise me</a></div>
+      </div>
+      <div class="grid g4">
+        <div class="card stat"><div class="n">${S.items.length}</div><span>Wardrobe items</span></div>
+        <div class="card stat"><div class="n">${S.outfits.length}</div><span>Saved outfits</span></div>
+        <div class="card stat"><div class="n">${wk}</div><span>Planned this week</span></div>
+        <div class="card stat"><div class="n">${fav}</div><span>Favourite pieces</span></div>
+      </div>
+      <div class="hero" style="margin:16px 0">
+        ${otd ? `
+          <div><span class="badge">Outfit of the Day</span><h2 class="serif" style="font-size:30px;margin:10px 0 4px">${esc(otd.name)}</h2><p>${esc(otd.desc || '')}</p><a class="btn" href="#calendar">Plan your week</a></div>
+          <div class="row">${otd.ids.map(id => it(id)).filter(Boolean).map(i => `<div class="pic">${mediaHtml(i)}</div>`).join('')}</div>
+        ` : `<div><h2 class="serif">No outfits yet</h2><p>Create one in the Outfit Studio.</p></div>`}
+      </div>
+      <div class="grid g2">
+        <div class="card"><h3 class="serif">Recently added</h3><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px">${rec.map(card).join('') || '<div class="empty">Nothing yet</div>'}</div></div>
+        <div class="grid">
+          <div class="card"><h3 class="serif">This week</h3><div class="week" style="margin-top:12px">${days.map(d => `<a class="day ${k(d) === k(today) ? 'today' : ''}" href="#calendar" style="text-decoration:none;color:inherit">${d.toLocaleDateString('en-GB', { weekday: 'short' })}<b>${d.getDate()}</b>${S.plans[k(d)] ? `<span class="dot">${esc(oname(S.plans[k(d)]))}</span>` : ''}</a>`).join('')}</div></div>
+          <div class="card"><h3 class="serif">Wardrobe insights</h3><p class="sub">${S.items.length ? `Your closet leans towards <b style="color:var(--ink)">${top[0].toLowerCase()}</b> (${top[1]} pieces). ${S.items.filter(i => !S.outfits.some(o => o.ids.includes(i.id))).length} items aren't in any outfit yet.` : 'Add clothing to see insights.'}</p></div>
+        </div>
+      </div>`;
+  },
+  closet() {
+    const opts = (key, arr) => `<select data-f="${key}" aria-label="${key}"><option>All</option>${arr.map(v => `<option ${F[key] === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+    const u = field => [...new Set(S.items.map(i => i[field]).filter(Boolean))].sort();
+    const list = S.items.filter(i =>
+      (F.cat === 'All' || i.cat === F.cat) &&
+      (F.col === 'All' || i.colName === F.col) &&
+      (F.season === 'All' || i.season === F.season) &&
+      (F.occ === 'All' || i.occ === F.occ) &&
+      i.name.toLowerCase().includes(F.q.toLowerCase())
+    );
+    return `
+      <div class="head"><div><h1 class="serif">My Closet</h1><div class="sub">${list.length} of ${S.items.length} items</div></div><button type="button" class="btn" data-add>＋ Add clothing</button></div>
+      <div class="bar"><input type="search" placeholder="Search clothing…" value="${esc(F.q)}" data-q aria-label="Search" style="flex:1 1 160px">${opts('cat', CATS)}${opts('col', u('colName'))}${opts('season', u('season'))}${opts('occ', u('occ'))}<button type="button" class="btn ghost" data-clear>Reset</button></div>
+      ${list.length ? `<div class="grid items">${list.map(i => card(i).replace('<div class="m">', `<div class="m"><span class="chip">${esc(i.season)}</span><span class="chip">${esc(i.occ)}</span><div class="row" style="margin-top:8px"><button type="button" class="btn ghost sm" data-edit="${i.id}">Edit</button><button type="button" class="btn ghost sm" data-del="${i.id}">Delete</button></div>`)).join('')}</div>` : '<div class="card empty">No items match. Try clearing filters or add something new.</div>'}`;
+  },
+  studio() {
+    const sec = ['Tops', 'Bottoms', 'Dresses', 'Outerwear', 'Shoes', 'Accessories'];
+    const dress = stu.sel.Dresses;
+    const ids = Object.values(stu.sel);
+    return `
+      <div class="head"><div><h1 class="serif">Outfit Studio</h1><div class="sub">Pick pieces from your closet. Dresses replace tops &amp; bottoms.</div></div></div>
+      <div class="split2">
+        <div class="grid">${sec.map(c => {
+          const arr = S.items.filter(i => i.cat === c);
+          const dis = dress && (c === 'Tops' || c === 'Bottoms');
+          return `<div class="card" ${dis ? 'style="opacity:.45"' : ''}><h3 style="font-size:15px;margin-bottom:10px">${c}${dis ? ' <small class="sub">(disabled with dress)</small>' : ''}</h3><div class="row">${arr.map(i => `<button type="button" class="it ${stu.sel[c] === i.id ? 'sel' : ''}" ${dis ? 'disabled' : ''} data-pick="${i.id}" style="border:0;padding:0;width:84px;cursor:pointer" aria-label="${esc(i.name)}"><div class="pic">${mediaHtml(i)}</div></button>`).join('') || '<span class="sub">No items</span>'}</div></div>`;
+        }).join('')}</div>
+        <div class="card sticky-side">
+          <h3 class="serif">Preview</h3>
+          <div class="row" style="margin:12px 0;min-height:80px">${ids.length ? ids.map(id => it(id)).filter(Boolean).map(i => `<div class="pic" style="width:70px;height:70px;border-radius:12px">${mediaHtml(i)}</div>`).join('') : '<span class="sub">Select items to preview</span>'}</div>
+          <div class="grid"><input placeholder="Outfit name" id="on" value="${esc(stu.name)}" aria-label="Outfit name"><textarea id="od" style="min-height:60px;font:inherit" placeholder="Description (optional)">${esc(stu.desc)}</textarea><button type="button" class="btn" data-save>Save outfit</button></div>
+        </div>
+      </div>
+      <h2 class="serif" style="margin:28px 0 12px">Saved outfits</h2>
+      <div class="grid g2">${S.outfits.map(o => `<div class="card"><div class="row" style="justify-content:space-between"><div><b>${esc(o.name)}</b><div class="sub">${esc(o.desc || '')}</div></div><button type="button" class="fav on" style="position:static;background:var(--soft)" data-ofav="${o.id}" aria-label="Favourite outfit">${o.fav ? '♥' : '♡'}</button></div><div style="margin:12px 0">${minis(o.ids)}</div><div class="row"><button type="button" class="btn ghost sm" data-oedit="${o.id}">Edit</button><button type="button" class="btn ghost sm" data-odel="${o.id}">Delete</button></div></div>`).join('') || '<div class="card empty">No saved outfits yet.</div>'}`;
+  },
+  calendar() {
+    const y = calM.getFullYear(), m = calM.getMonth(), first = (new Date(y, m, 1).getDay() + 6) % 7, dim = new Date(y, m + 1, 0).getDate();
+    const cells = [...Array(first).fill(null), ...Array(dim).keys()].map(d => d === null ? null : d + 1);
+    const sel = calSel, up = Object.keys(S.plans).filter(d => d >= k(today)).sort().slice(0, 5);
+    return `
+      <div class="head">
+        <div><h1 class="serif">Calendar</h1><div class="sub">Plan what you'll wear</div></div>
+        <div class="row"><button type="button" class="btn ghost sm" data-cm="-1" aria-label="Previous month">‹</button><b class="serif" style="min-width:128px;text-align:center">${calM.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</b><button type="button" class="btn ghost sm" data-cm="1" aria-label="Next month">›</button></div>
+      </div>
+      <div class="split2">
+        <div class="card"><div class="week" style="margin-bottom:8px;text-align:center;color:var(--mute);font-size:12px">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => `<span>${d}</span>`).join('')}</div><div class="week">${cells.map(d => {
+          if (!d) return '<span></span>';
+          const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          return `<button type="button" class="day ${key === k(today) ? 'today' : ''} ${key === sel ? 'sel' : ''}" data-day="${key}"><b>${d}</b>${S.plans[key] ? `<span class="dot">${esc(oname(S.plans[key]))}</span>` : ''}</button>`;
+        }).join('')}</div></div>
+        <div class="grid">
+          <div class="card"><h3 class="serif">${new Date(sel + 'T12:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</h3>${S.plans[sel] ? `<div style="margin:12px 0"><b>${esc(oname(S.plans[sel]))}</b>${minis((S.outfits.find(o => o.id === S.plans[sel]) || { ids: [] }).ids)}</div>` : '<p class="sub">Nothing planned.</p>'}<div class="row"><select id="pl" aria-label="Choose outfit" style="flex:1 1 130px"><option value="">Choose outfit…</option>${S.outfits.map(o => `<option value="${o.id}" ${S.plans[sel] === o.id ? 'selected' : ''}>${esc(o.name)}</option>`).join('')}</select><button type="button" class="btn sm" data-assign>${S.plans[sel] ? 'Update' : 'Assign'}</button>${S.plans[sel] ? '<button type="button" class="btn ghost sm" data-unplan>Remove</button>' : ''}</div></div>
+          <div class="card"><h3 class="serif">Upcoming</h3>${up.map(d => `<div class="row" style="justify-content:space-between;margin-top:8px"><span>${new Date(d + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}</span><span class="chip">${esc(oname(S.plans[d]))}</span></div>`).join('') || '<p class="sub">No upcoming plans.</p>'}</div>
+        </div>
+      </div>`;
+  },
+  discover() {
+    return `
+      <div class="head"><div><h1 class="serif">Discover</h1><div class="sub">Fresh combinations built from your own wardrobe</div></div></div>
+      <div class="bar">
+        <select id="gO" aria-label="Occasion"><option>Any occasion</option>${[...new Set(S.items.map(i => i.occ))].map(v => `<option>${esc(v)}</option>`).join('')}</select>
+        <select id="gS" aria-label="Season"><option>Any season</option>${['Spring', 'Summer', 'Autumn', 'Winter'].map(v => `<option>${v}</option>`).join('')}</select>
+        <select id="gC" aria-label="Colour"><option>Any colour</option>${[...new Set(S.items.map(i => i.colName))].map(v => `<option>${esc(v)}</option>`).join('')}</select>
+        <button type="button" class="btn" data-gen>⚄ Generate</button>
+      </div>
+      ${gen ? (gen.err ? `<div class="card empty">${esc(gen.err)}</div>` : `<div class="card"><span class="badge">Suggestion · not saved</span><div class="row" style="margin:14px 0">${gen.ids.map(id => it(id)).filter(Boolean).map(i => `<div style="width:120px">${card(i).replace(/<button class="fav.*?<\/button>/, '')}</div>`).join('')}</div><div class="row"><button type="button" class="btn" data-gsave>Save to outfits</button><button type="button" class="btn ghost" data-gen>Regenerate</button></div></div>`) : '<div class="card empty">Set a mood and press Generate.</div>'}`;
+  },
+  insights() {
+    const bars = (arr, max) => arr.map(([l, v, c]) => `<div class="hb"><span class="t">${c ? `<i class="sw" style="background:${c}"></i> ` : ''}${esc(l)}</span><div class="w"><div class="b" style="width:${max ? (v / max) * 100 : 0}%"></div></div><b>${v}</b></div>`).join('');
+    const cc = CATS.map(c => [c, S.items.filter(i => i.cat === c).length]);
+    const cm = {};
+    S.items.forEach(i => { cm[i.colName] = cm[i.colName] ? [cm[i.colName][0] + 1, cm[i.colName][1]] : [1, i.col]; });
+    const col = Object.entries(cm).map(([l, v]) => [l, v[0], v[1]]).sort((a, b) => b[1] - a[1]);
+    const use = S.items.map(i => [i.name, S.outfits.filter(o => o.ids.includes(i.id)).length]).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    const wk = [...Array(7)].map((_, n) => { const d = new Date(today); d.setDate(d.getDate() - 6 + n); return [d.toLocaleDateString('en-GB', { weekday: 'short' }), S.plans[k(d)] ? 1 : 0]; });
+    return `
+      <div class="head"><div><h1 class="serif">Insights</h1><div class="sub">Based on your actual wardrobe data</div></div></div>
+      <div class="grid g4"><div class="card stat"><div class="n">${S.items.length}</div><span>Items</span></div><div class="card stat"><div class="n">${S.outfits.length}</div><span>Outfits</span></div><div class="card stat"><div class="n">${S.items.filter(i => i.fav).length}</div><span>Favourites</span></div><div class="card stat"><div class="n">${Object.keys(S.plans).length}</div><span>Planned days</span></div></div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card"><h3 class="serif">By category</h3>${bars(cc, Math.max(1, ...cc.map(x => x[1])))}</div>
+        <div class="card"><h3 class="serif">By colour</h3>${bars(col, Math.max(1, ...col.map(x => x[1])))}</div>
+        <div class="card"><h3 class="serif">Most-used in outfits</h3>${bars(use, Math.max(1, ...use.map(x => x[1])))}</div>
+        <div class="card"><h3 class="serif">Last 7 days planned</h3>${bars(wk, 1)}</div>
+      </div>`;
+  },
+  settings() {
+    const dk = getTheme() === 'dark';
+    return `
+      <div class="head"><div><h1 class="serif">Settings</h1><div class="sub">Everything stays in your browser</div></div></div>
+      <div class="grid g2">
+        <div class="card grid"><h3 class="serif">Profile &amp; theme</h3><label>Display name<br><input id="nm" value="${esc(S.name)}" style="width:100%"></label><div class="row"><button type="button" class="btn ghost" data-theme>${dk ? '☀ Switch to light' : '☾ Switch to dark'}</button></div></div>
+        <div class="card grid">
+          <h3 class="serif">Your data</h3>
+          <div class="row">
+            <button type="button" class="btn ghost" data-export>Export JSON</button>
+            <button type="button" class="btn ghost" data-import>Import JSON</button>
+            <button type="button" class="btn ghost" data-reset>Reset sample data</button>
+            <button type="button" class="btn danger" data-wipe>Clear all data</button>
+          </div>
+          <input type="file" id="impFile" accept="application/json,.json" class="visually-hidden">
+          <p class="sub" style="font-size:12px;margin:0">Downloads a full backup (.json) including items, photos, outfits, plans, and settings.</p>
+        </div>
+        <div class="card"><h3 class="serif">Storage</h3><p class="sub">${S.items.length} items · ${S.outfits.length} outfits · ${Object.keys(S.plans).length} plans.<br>Wardrobe records save in LocalStorage and uploaded photos save as Blobs in IndexedDB.</p></div>
+        <div class="card"><h3 class="serif">Privacy</h3><p class="sub">No account, no server, no tracking. Each browser holds its own wardrobe, and nothing syncs across devices. Exported JSON files contain your wardrobe data and embedded photos for local backup and restore.</p></div>
+      </div>`;
+  }
+};
+
+function render() {
+  const r = (location.hash || '#dashboard').slice(1);
+  const pg = P[r] ? r : 'dashboard';
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + pg));
+  $('#view').innerHTML = P[pg]();
+}
+
+function clearDraftPhotoPreview() {
+  if (draftPhoto.previewUrl) URL.revokeObjectURL(draftPhoto.previewUrl);
+  draftPhoto = { file: null, previewUrl: null, removeExisting: false };
+}
+
+function closeModal() {
+  clearDraftPhotoPreview();
+  confirmFn = null;
+  $('#modal').innerHTML = '';
+}
+
+function refreshModalPhotoPreview(itemId) {
+  const existingUrl = (!draftPhoto.removeExisting && itemId && it(itemId)?.photoId) ? urlCache.get(it(itemId).photoId) : null;
+  const activeUrl = draftPhoto.previewUrl || existingUrl;
+  const box = $('#photoPreviewBox');
+  if (!box) return;
+  box.innerHTML = activeUrl
+    ? `<div class="row"><div class="preview-thumb"><img src="${activeUrl}" alt="Clothing preview"></div><button type="button" class="btn ghost sm" data-remphoto>Remove photo</button></div>`
+    : `<span class="sub">No photo selected (JPEG, PNG, WebP · max 5 MB)</span>`;
+}
+
+function itemModal(id) {
+  clearDraftPhotoPreview();
+  const i = id ? it(id) : { name: '', cat: 'Tops', col: '#A3B7A5', colName: '', season: 'All', occ: 'Casual', photoId: null };
+  $('#modal').innerHTML = `
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
+      <div class="card">
+        <h3 class="serif" id="itemModalTitle">${id ? 'Edit' : 'Add'} clothing</h3>
+        <label>Name<br><input id="mn" value="${esc(i.name)}" style="width:100%"></label>
+        <label>Category<br><select id="mc" style="width:100%">${CATS.map(c => `<option ${i.cat === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+        <div class="row">
+          <label>Colour<br><input type="color" id="mk" value="${esc(i.col)}"></label>
+          <label style="flex:1">Colour name<br><input id="mcn" value="${esc(i.colName)}" placeholder="e.g. Sage, Cream" style="width:100%"></label>
+        </div>
+        <div class="row">
+          <label style="flex:1">Season<br><select id="ms" style="width:100%">${['All', 'Spring', 'Summer', 'Autumn', 'Winter'].map(c => `<option ${i.season === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+          <label style="flex:1">Occasion<br><select id="mo" style="width:100%">${['Casual', 'Work', 'Party', 'Sport'].map(c => `<option ${i.occ === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+        </div>
+        <div class="upload-box">
+          <label for="mph"><b>Photo</b><br><input type="file" id="mph" accept="image/jpeg,image/png,image/webp"></label>
+          <div id="photoPreviewBox"></div>
+        </div>
+        <div id="merr" style="color:#b0392b;font-size:13px"></div>
+        <div class="row"><button type="button" class="btn" data-ok="${id || ''}">Save</button><button type="button" class="btn ghost" data-close>Cancel</button></div>
+      </div>
+    </div>`;
+  refreshModalPhotoPreview(id);
+  $('#mn').focus();
+}
+
+function confirmM(msg, fn) {
+  confirmFn = fn;
+  $('#modal').innerHTML = `
+    <div class="modal" role="alertdialog" aria-modal="true">
+      <div class="card"><h3 class="serif">Are you sure?</h3><p class="sub">${esc(msg)}</p><div class="row"><button type="button" class="btn danger" data-yes>Confirm</button><button type="button" class="btn ghost" data-close>Cancel</button></div></div>
+    </div>`;
+}
+
+function outfitModal(id) {
+  const o = S.outfits.find(x => x.id === id);
+  if (!o) return;
+  $('#modal').innerHTML = `
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="card"><h3 class="serif">Edit outfit</h3><input id="en" value="${esc(o.name)}" aria-label="Name"><textarea id="ed" style="min-height:70px;font:inherit">${esc(o.desc || '')}</textarea><div class="row"><button type="button" class="btn" data-eok="${id}">Save</button><button type="button" class="btn ghost" data-close>Cancel</button></div></div>
+    </div>`;
+}
+
+const sample = () => {
+  const keep = S.name;
+  S = SAMPLE();
+  S.name = keep;
+  saveState();
+};
+
+function generate() {
+  const o = $('#gO')?.value, s = $('#gS')?.value, c = $('#gC')?.value;
+  const pool = S.items.filter(i =>
+    (o === 'Any occasion' || i.occ === o) &&
+    (s === 'Any season' || i.season === s || i.season === 'All') &&
+    (c === 'Any colour' || i.colName === c || ['Shoes', 'Accessories'].includes(i.cat))
+  );
+  const by = x => pool.filter(i => i.cat === x);
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const ids = [];
+  if (by('Dresses').length && (Math.random() < 0.35 || !by('Tops').length || !by('Bottoms').length)) {
+    ids.push(pick(by('Dresses')).id);
+  } else if (by('Tops').length && by('Bottoms').length) {
+    ids.push(pick(by('Tops')).id, pick(by('Bottoms')).id);
+  }
+  if (!ids.length) {
+    gen = { err: 'Not enough matching items. Try loosening a filter or adding more clothing.' };
+    return render();
+  }
+  ['Shoes', 'Outerwear', 'Accessories'].forEach(x => {
+    if (by(x).length && (x === 'Shoes' || Math.random() < 0.5)) ids.push(pick(by(x)).id);
+  });
+  gen = { ids, o, s, c };
+  render();
+}
+
+document.addEventListener('change', async e => {
+  if (e.target.dataset.f) {
+    F[e.target.dataset.f] = e.target.value;
+    render();
+    return;
+  }
+  if (e.target.id === 'impFile') {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      await importBackupJson(file);
+    } catch (_) {
+      toast('Could not import JSON backup');
+    }
+    return;
+  }
+  if (e.target.id === 'mph') {
+    const file = e.target.files?.[0];
+    const errEl = $('#merr');
+    if (errEl) errEl.textContent = '';
+    if (!file) return;
+    if (!ALLOWED_TYPES.includes(file.type)) {
+      e.target.value = '';
+      if (errEl) errEl.textContent = 'Please choose a JPEG, PNG, or WebP image.';
+      return;
+    }
+    if (file.size > MAX_PHOTO_BYTES) {
+      e.target.value = '';
+      if (errEl) errEl.textContent = 'Image must be 5 MB or smaller.';
+      return;
+    }
+    if (draftPhoto.previewUrl) URL.revokeObjectURL(draftPhoto.previewUrl);
+    draftPhoto.file = file;
+    draftPhoto.previewUrl = URL.createObjectURL(file);
+    draftPhoto.removeExisting = false;
+    const itemId = Number($('[data-ok]')?.dataset.ok) || null;
+    refreshModalPhotoPreview(itemId);
+  }
+});
+
+document.addEventListener('click', async e => {
+  if (e.target.classList.contains('modal')) {
+    closeModal();
+    return;
+  }
+  const t = e.target.closest('button,a');
+  if (!t) return;
+  const d = t.dataset;
+
+  if ('add' in d) {
+    e.preventDefault();
+    itemModal();
+    return;
+  }
+  if ('remphoto' in d) {
+    if (draftPhoto.previewUrl) URL.revokeObjectURL(draftPhoto.previewUrl);
+    draftPhoto.file = null;
+    draftPhoto.previewUrl = null;
+    draftPhoto.removeExisting = true;
+    const fileInput = $('#mph');
+    if (fileInput) fileInput.value = '';
+    const itemId = Number($('[data-ok]')?.dataset.ok) || null;
+    refreshModalPhotoPreview(itemId);
+    return;
+  }
+  if (d.fav) {
+    const i = it(+d.fav);
+    if (!i) return;
+    i.fav = !i.fav;
+    saveState();
+    render();
+    return;
+  }
+  if (d.edit) {
+    itemModal(+d.edit);
+    return;
+  }
+  if (d.del) {
+    confirmM('Delete this item? It will also be removed from saved outfits.', async () => {
+      const id = +d.del;
+      const target = it(id);
+      S.items = S.items.filter(i => i.id !== id);
+      S.outfits.forEach(o => { o.ids = o.ids.filter(x => x !== id); });
+      if (target?.photoId) {
+        try { await photoDB.remove(target.photoId); } catch (_) {}
+      }
+      await hydrateItemPhotos(S.items);
+      saveState();
+      toast('Item deleted');
+      render();
+    });
+    return;
+  }
+  if ('close' in d) {
+    closeModal();
+    return;
+  }
+  if ('yes' in d) {
+    const fn = confirmFn;
+    closeModal();
+    if (fn) await fn();
+    return;
+  }
+  if ('clear' in d) {
+    F = { q: '', cat: 'All', col: 'All', season: 'All', occ: 'All' };
+    render();
+    return;
+  }
+  if ('ok' in d) {
+    const n = $('#mn').value.trim();
+    const cn = $('#mcn').value.trim();
+    const errEl = $('#merr');
+    if (n.length < 2) { errEl.textContent = 'Please enter a name (2+ characters).'; return; }
+    if (!cn) { errEl.textContent = 'Please add a colour name.'; return; }
+
+    const editId = d.ok ? +d.ok : null;
+    const existing = editId ? it(editId) : null;
+    let photoId = existing?.photoId || null;
+
+    try {
+      if (draftPhoto.file) {
+        const newPhotoId = `photo_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        await photoDB.put(newPhotoId, draftPhoto.file);
+        if (photoId) await photoDB.remove(photoId);
+        photoId = newPhotoId;
+      } else if (draftPhoto.removeExisting && photoId) {
+        await photoDB.remove(photoId);
+        photoId = null;
+      }
+    } catch (_) {
+      errEl.textContent = 'Could not save photo in browser storage.';
+      return;
+    }
+
+    const v = {
+      name: n,
+      cat: $('#mc').value,
+      col: $('#mk').value,
+      colName: cn[0].toUpperCase() + cn.slice(1),
+      season: $('#ms').value,
+      occ: $('#mo').value,
+      photoId
+    };
+
+    if (existing) Object.assign(existing, v);
+    else S.items.push({ ...v, id: S.nid++, fav: false, added: Date.now() });
+
+    await hydrateItemPhotos(S.items);
+    saveState();
+    closeModal();
+    toast(existing ? 'Item updated' : 'Item added');
+    render();
+    return;
+  }
+  if (d.pick) {
+    const i = it(+d.pick);
+    if (!i) return;
+    stu.name = $('#on').value;
+    stu.desc = $('#od').value;
+    if (stu.sel[i.cat] === i.id) delete stu.sel[i.cat];
+    else {
+      stu.sel[i.cat] = i.id;
+      if (i.cat === 'Dresses') { delete stu.sel.Tops; delete stu.sel.Bottoms; }
+    }
+    render();
+    return;
+  }
+  if ('save' in d) {
+    const ids = Object.values(stu.sel);
+    const n = $('#on').value.trim();
+    if (ids.length < 2) return toast('Pick at least two items');
+    if (!n) return toast('Give your outfit a name');
+    S.outfits.push({ id: S.nid++, name: n, desc: $('#od').value, ids, fav: 0 });
+    stu = { sel: {}, name: '', desc: '' };
+    saveState();
+    toast('Outfit saved');
+    render();
+    return;
+  }
+  if (d.ofav) {
+    const o = S.outfits.find(x => x.id === +d.ofav);
+    if (!o) return;
+    o.fav = o.fav ? 0 : 1;
+    saveState();
+    render();
+    return;
+  }
+  if (d.oedit) {
+    outfitModal(+d.oedit);
+    return;
+  }
+  if (d.eok) {
+    const o = S.outfits.find(x => x.id === +d.eok);
+    const n = $('#en').value.trim();
+    if (!o || !n) return;
+    o.name = n;
+    o.desc = $('#ed').value;
+    saveState();
+    closeModal();
+    toast('Outfit updated');
+    render();
+    return;
+  }
+  if (d.odel) {
+    confirmM('Delete this outfit and its calendar plans?', () => {
+      const id = +d.odel;
+      S.outfits = S.outfits.filter(o => o.id !== id);
+      Object.keys(S.plans).forEach(x => { if (S.plans[x] === id) delete S.plans[x]; });
+      saveState();
+      toast('Outfit deleted');
+      render();
+    });
+    return;
+  }
+  if (d.cm) {
+    calM = new Date(calM.getFullYear(), calM.getMonth() + +d.cm, 1);
+    render();
+    return;
+  }
+  if (d.day) {
+    calSel = d.day;
+    render();
+    return;
+  }
+  if ('assign' in d) {
+    const v = +$('#pl').value;
+    if (!v) return toast('Choose an outfit first');
+    S.plans[calSel] = v;
+    saveState();
+    toast('Outfit planned');
+    render();
+    return;
+  }
+  if ('unplan' in d) {
+    delete S.plans[calSel];
+    saveState();
+    toast('Plan removed');
+    render();
+    return;
+  }
+  if ('gen' in d) {
+    generate();
+    return;
+  }
+  if ('gsave' in d) {
+    if (!gen?.ids?.length) return;
+    S.outfits.push({ id: S.nid++, name: 'Discovered look ' + (S.outfits.length + 1), desc: 'Generated suggestion', ids: gen.ids, fav: 0 });
+    saveState();
+    toast('Saved to Outfit Studio');
+    render();
+    return;
+  }
+  if ('theme' in d) {
+    setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+    render();
+    return;
+  }
+  if ('export' in d) {
+    try {
+      await exportBackupJson();
+    } catch (_) {
+      toast('Could not export JSON backup');
+    }
+    return;
+  }
+  if ('import' in d) {
+    $('#impFile')?.click();
+    return;
+  }
+  if ('reset' in d) {
+    confirmM('Replace your wardrobe with the sample data?', async () => {
+      sample();
+      await hydrateItemPhotos(S.items);
+      toast('Sample data restored');
+      render();
+    });
+    return;
+  }
+  if ('wipe' in d) {
+    confirmM('This permanently clears all items, outfits, photos, and plans.', async () => {
+      S = { items: [], outfits: [], plans: {}, name: S.name, nid: 100 };
+      try { await photoDB.clearAll(); } catch (_) {}
+      await hydrateItemPhotos([]);
+      saveState();
+      toast('All data cleared');
+      render();
+    });
+    return;
+  }
+});
+
+document.addEventListener('input', e => {
+  if (e.target.matches('[data-q]')) {
+    F.q = e.target.value;
+    const p = e.target.selectionStart;
+    render();
+    const q = $('[data-q]');
+    if (q) { q.focus(); q.setSelectionRange(p, p); }
+  }
+  if (e.target.id === 'nm') {
+    S.name = e.target.value;
+    saveState();
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#modal').innerHTML) closeModal();
+});
+
+addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
+
+(async function init() {
+  await hydrateItemPhotos(S.items);
+  render();
+})();
+</script>
+</body>
+</html>
